@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MECHANIC-PRO | Taller Mecánico Especializado</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Roboto:wght@300;400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+
+    <style>
+      :root {
+        --primary: #0f172a;
+        --secondary: #1e293b;
+        --accent: #fbbf24;
+        --bg: #f1f5f9;
+        --card: #ffffff;
+        --text: #1e293b;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Roboto", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+      }
+
+      section {
+        padding: 90px 7%;
+      }
+
+      h2 {
+        text-align: center;
+        margin-bottom: 40px;
+        font-size: 2rem;
+      }
+
+      header {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background: white;
+        padding: 15px 7%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 1000;
+        transition: 0.3s;
+      }
+
+      header.scrolled {
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+      }
+
+      .logo {
+        font-family: "Orbitron", sans-serif;
+        color: var(--primary);
+      }
+
+      nav ul {
+        display: flex;
+        gap: 25px;
+        list-style: none;
+      }
+
+      nav a {
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+      }
+
+      nav a:hover {
+        color: var(--accent);
+      }
+
+      .menu-toggle {
+        display: none;
+        font-size: 1.6rem;
+        cursor: pointer;
+      }
+
+      /* HERO */
+      .hero {
+        height: 100vh;
+        margin-top: 80px;
+        background:
+          linear-gradient(rgba(27, 37, 59, 0.8), rgba(15, 23, 42, 0.9)),
+          url("https://images.unsplash.com/photo-1486006396113-ad7302ff172c?q=80&w=1600")
+            center/cover;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        color: white;
+      }
+
+      .hero h1 {
+        font-family: "Orbitron", sans-serif;
+        font-size: clamp(2rem, 6vw, 4rem);
+      }
+
+      .hero p {
+        color: var(--accent);
+        margin: 20px 0;
+      }
+
+      .btn {
+        background: var(--accent);
+        color: #000;
+        padding: 14px 35px;
+        border: none;
+        border-radius: 30px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .btn:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      /* ABOUT */
+      .about {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 40px;
+        align-items: center;
+      }
+
+      .about img {
+        width: 100%;
+        border-radius: 20px;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 20px;
+        text-align: center;
+        margin-top: 40px;
+      }
+
+      .stat {
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      }
+
+      .stat h3 {
+        color: var(--accent);
+        font-size: 2rem;
+      }
+
+      /* SERVICES */
+      .services {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 25px;
+      }
+
+      .card {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        transition: 0.3s;
+      }
+
+      .card:hover {
+        transform: translateY(-8px);
+      }
+
+      .card i {
+        color: var(--accent);
+        font-size: 2rem;
+        margin-bottom: 15px;
+      }
+
+      /* GALLERY */
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 15px;
+      }
+
+      .gallery img {
+        width: 100%;
+        border-radius: 15px;
+        transition: 0.3s;
+      }
+
+      .gallery img:hover {
+        transform: scale(1.05);
+      }
+
+      /* PLANS */
+      .plans {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 25px;
+      }
+
+      .plan {
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+      }
+
+      .plan h3 {
+        margin-bottom: 15px;
+      }
+
+      .price {
+        font-size: 2rem;
+        color: var(--accent);
+        margin: 15px 0;
+      }
+
+      /* FAQ */
+      .faq-item {
+        margin-bottom: 15px;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        cursor: pointer;
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.05);
+      }
+
+      .faq-answer {
+        display: none;
+        margin-top: 10px;
+        font-size: 0.9rem;
+      }
+
+      /* CTA */
+      .cta {
+        background: var(--accent);
+        text-align: center;
+        padding: 70px 7%;
+      }
+
+      /* FOOTER */
+      footer {
+        background: var(--primary);
+        color: white;
+        text-align: center;
+        padding: 30px;
+      }
+
+      /* WHATSAPP */
+      .whatsapp {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: #25d366;
+        color: white;
+        padding: 15px 25px;
+        border-radius: 50px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      }
+
+      /* RESPONSIVE */
+      @media (max-width: 768px) {
+        nav {
+          position: absolute;
+          top: 70px;
+          left: 0;
+          width: 100%;
+          background: white;
+          display: none;
+          flex-direction: column;
+          padding: 20px 0;
+        }
+        nav.active {
+          display: flex;
+        }
+        nav ul {
+          flex-direction: column;
+          align-items: center;
+        }
+        .menu-toggle {
+          display: block;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div class="logo"><i class="fas fa-tools"></i> MECHANIC-PRO</div>
+      <nav>
+        <ul>
+          <li><a href="#about">Nosotros</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#planes">Planes</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+      <div class="menu-toggle" onclick="toggleMenu()">
+        <i class="fas fa-bars"></i>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1>Especialistas en Mecánica Moderna</h1>
+      <p>Diagnóstico • Service • Frenos • Suspensión</p>
+      <a href="https://wa.me/5491145678910"
+        ><button class="btn">Solicitar Turno</button></a
+      >
+    </section>
+
+    <section id="about">
+      <h2>Sobre Nosotros</h2>
+      <div class="about">
+        <img
+          src="https://www.cronista.com/resizer/v2/M3THOU3TVZDAZFENUPNRZY4K7I.png?auth=357c9f0dbb383a82985e34b1473dbf0cf71e58025ec8b4478ec706fd953d9d37&height=450&width=800&quality=70&focal=880%2C789"
+        />
+        <div>
+          <p>
+            Más de 15 años brindando soluciones mecánicas profesionales con
+            tecnología de diagnóstico avanzada.
+          </p>
+          <div class="stats">
+            <div class="stat">
+              <h3>+15</h3>
+              <p>Años</p>
+            </div>
+            <div class="stat">
+              <h3>+2000</h3>
+              <p>Clientes</p>
+            </div>
+            <div class="stat">
+              <h3>100%</h3>
+              <p>Garantía</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicios">
+      <h2>Servicios</h2>
+      <div class="services">
+        <div class="card">
+          <i class="fas fa-microchip"></i>
+          <h3>Diagnóstico</h3>
+        </div>
+        <div class="card">
+          <i class="fas fa-oil-can"></i>
+          <h3>Service</h3>
+        </div>
+        <div class="card">
+          <i class="fas fa-car-battery"></i>
+          <h3>Baterías</h3>
+        </div>
+        <div class="card">
+          <i class="fas fa-car-crash"></i>
+          <h3>Frenos</h3>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Trabajos Realizados</h2>
+      <div class="gallery">
+        <img
+          src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1000"
+        />
+        <img
+          src="https://images.unsplash.com/photo-1502877338535-766e1452684a?q=80&w=1000"
+        />
+        <img
+          src="https://images.unsplash.com/photo-1493238792000-8113da705763?q=80&w=1000"
+        />
+      </div>
+    </section>
+
+    <section id="planes">
+      <h2>Planes de Service</h2>
+      <div class="plans">
+        <div class="plan">
+          <h3>Básico</h3>
+          <div class="price">$35.000</div>
+          <button class="btn">Solicitar</button>
+        </div>
+        <div class="plan">
+          <h3>Completo</h3>
+          <div class="price">$65.000</div>
+          <button class="btn">Solicitar</button>
+        </div>
+        <div class="plan">
+          <h3>Premium</h3>
+          <div class="price">$95.000</div>
+          <button class="btn">Solicitar</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2>Preguntas Frecuentes</h2>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        ¿Dan garantía?
+        <div class="faq-answer">
+          Sí, todos nuestros trabajos incluyen garantía escrita.
+        </div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        ¿Trabajan con todas las marcas?
+        <div class="faq-answer">
+          Sí, trabajamos con autos nacionales e importados.
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="contacto">
+      <h2>¿Tu auto necesita revisión?</h2>
+      <p>Contactanos hoy mismo.</p>
+      <a href="https://wa.me/5491145678910"
+        ><button class="btn">WhatsApp</button></a
+      >
+    </section>
+
+    <footer>© 2026 MECHANIC-PRO | Taller Mecánico Especializado</footer>
+
+    <a href="https://wa.me/5491145678910" class="whatsapp">
+      <i class="fab fa-whatsapp"></i> Turno Rápido
+    </a>
+
+    <script>
+      function toggleMenu() {
+        document.querySelector("nav").classList.toggle("active");
+      }
+
+      function toggleFaq(el) {
+        const answer = el.querySelector(".faq-answer");
+        answer.style.display =
+          answer.style.display === "block" ? "none" : "block";
+      }
+
+      window.addEventListener("scroll", () => {
+        document
+          .querySelector("header")
+          .classList.toggle("scrolled", window.scrollY > 50);
+      });
+    </script>
+  </body>
+</html>
